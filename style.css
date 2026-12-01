@@ -106,6 +106,15 @@ section{padding:62px 0}
 .faq details{border-bottom:1px solid var(--line);padding:16px 0}
 .faq summary{cursor:pointer;font-weight:600;font-size:17px}
 .faq p{color:var(--slate)}
+.newsletter{margin:34px 0 8px;padding:26px 28px;border:1px solid var(--line);
+  border-radius:16px;background:linear-gradient(135deg,#eef2ff 0%,#f8fafc 60%,#ecfeff 100%)}
+.newsletter h2{font-size:21px;margin:0 0 8px;letter-spacing:-.01em}
+.newsletter p{margin:0 0 14px;color:var(--muted)}
+.news-form{display:flex;gap:10px;flex-wrap:wrap;max-width:520px}
+.news-form input{flex:1 1 240px;padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;
+  font-size:15px;background:#fff;color:#0f172a}
+.news-form input:focus{outline:2px solid var(--indigo);outline-offset:1px;border-color:var(--indigo)}
+.news-msg{margin-top:12px!important;color:#047857!important;font-weight:600}
 @media (max-width:640px){
   .head-nav{display:none}
   .hero{padding:50px 0 44px}

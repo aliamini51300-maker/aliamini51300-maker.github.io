@@ -230,12 +230,14 @@
             <strong>Free Freelance Contract Template (2026): What to Include, What to Leave Out</strong>
             <span>The eleven-clause contract I send every time, and the three clauses that cause most disputes.</span>
           </a>
+          <span class="devto-wrap">Also on <a class="devto-badge" href="https://dev.to/aliamini/free-freelance-contract-template-2026-what-to-include-what-to-leave-out-1ab4" target="_blank" rel="noopener">DEV</a></span>
         </div>
         <div class="post-card">
           <a href="scope-of-work-template.html">
             <strong>Scope of Work Template: How to Stop Scope Creep Before It Starts</strong>
             <span>The one-page scope that ends the 'can you just add one more thing' conversation.</span>
           </a>
+          <span class="devto-wrap">Also on <a class="devto-badge" href="https://dev.to/aliamini/scope-of-work-template-how-to-stop-scope-creep-before-it-starts-k20" target="_blank" rel="noopener">DEV</a></span>
         </div>
         <div class="post-card">
           <a href="client-onboarding-checklist.html">
@@ -293,5 +295,40 @@
     </div>
   </div>
 </footer>
+<script>
+(function () {
+  var form = document.getElementById('news-form');
+  if (!form) return;
+  var msg = document.getElementById('news-msg');
+  var input = document.getElementById('news-email');
+  function onSubmit(event) {
+    var email = (input.value || '').trim();
+    if (!email || email.indexOf('@') < 0) return;
+    event.preventDefault();
+    var button = form.querySelector('button');
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    fetch(form.getAttribute('action'), {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        email: email,
+        source: form.getAttribute('data-source') || 'article'
+      })
+    }).then(function (res) { return res.json(); }).then(function (data) {
+      if (!data || !data.ok) throw new Error('failed');
+      form.hidden = true;
+      msg.hidden = false;
+    }).catch(function () {
+      // no CORS or offline: fall back to the plain form post
+      form.removeEventListener('submit', onSubmit);
+      button.disabled = false;
+      button.textContent = 'Send it';
+      form.submit();
+    });
+  }
+  form.addEventListener('submit', onSubmit);
+})();
+</script>
 </body>
 </html>

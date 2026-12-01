@@ -31,6 +31,7 @@
   <h1>Free Freelance Contract Template (2026): What to Include, What to Leave Out</h1>
   <div class="meta">SoloForge · freelance contract template, independent contractor agreement template, freelancer contract sample, consulting contract template</div>
   
+  <p class="crosspost">Also published on <a href="https://dev.to/aliamini/free-freelance-contract-template-2026-what-to-include-what-to-leave-out-1ab4" target="_blank" rel="noopener">DEV Community</a> &mdash; that copy links back to this page.</p>
   
 <p>Most freelance contracts fail in one of two ways. The first is that they are so long nobody
 reads them — 14 pages of legal language signed in a hurry, which protects nobody. The second is
@@ -150,15 +151,32 @@ the difference between a scope conversation and a broken relationship.</p>
 
   
 <div class="cta-box">
-  <h3>Get the client OS — six linked databases in Notion</h3>
-  <p>Clients, Projects, Invoices, Tasks, Time Log and Testimonials in one workspace, with the
-  views that answer "who owes me money" and "what did I actually bill for" already built.
-  One-time download, lifetime updates, 30-day refund.</p>
+  <h3>Get the paperwork kit — contract, scope, proposal and invoice templates</h3>
+  <p>The eleven-clause contract from this article, plus the scope of work, the change-order wording and the invoice templates that go with it — 25 send-ready documents, already written, with the clauses explained.</p>
   <div class="cta-row">
-    <a class="btn" href="https://soloforge-hxc0.onrender.com/product/client-os-notion">See what is inside</a>
+    <a class="btn" href="https://soloforge-hxc0.onrender.com/product/proposal-vault">See what is inside</a>
     <a class="btn" href="https://soloforge-hxc0.onrender.com/">Browse all toolkits</a>
   </div>
+  <p class="not-ready"><strong>Not ready to buy yet?</strong> The Monday Review checklist is
+  free — one page you run every Monday to keep a solo business from drifting. Leave your
+  email and it lands in your inbox (there is a direct download link on the page as well):
+  <a href="https://soloforge-hxc0.onrender.com/#freebie">Get the free Monday Review</a></p>
 </div>
+  
+  <section class="newsletter">
+    <h2>Get the Monday Review — free</h2>
+    <p>One page you run every Monday to keep a solo business from drifting. Leave your
+    email and it lands in your inbox, plus one short email every couple of weeks about
+    running a small business. Nothing else — unsubscribe with one click.</p>
+    <form class="news-form" id="news-form" action="https://soloforge-hxc0.onrender.com/api/subscribe" method="post"
+          data-source="article">
+      <input id="news-email" name="email" type="email" placeholder="you@company.com"
+             autocomplete="email" aria-label="Email address" required>
+      <button class="btn btn-primary" type="submit">Send it</button>
+    </form>
+    <p class="news-msg" id="news-msg" hidden>Thanks — it is on its way to your inbox.</p>
+  </section>
+
   <h2>More from SoloForge</h2>
   <ul>
         <li><a href="post-notion-clients.html">The Notion template I use to track freelance clients — and what I would change</a></li>
@@ -191,5 +209,40 @@ the difference between a scope conversation and a broken relationship.</p>
     </div>
   </div>
 </footer>
+<script>
+(function () {
+  var form = document.getElementById('news-form');
+  if (!form) return;
+  var msg = document.getElementById('news-msg');
+  var input = document.getElementById('news-email');
+  function onSubmit(event) {
+    var email = (input.value || '').trim();
+    if (!email || email.indexOf('@') < 0) return;
+    event.preventDefault();
+    var button = form.querySelector('button');
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    fetch(form.getAttribute('action'), {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        email: email,
+        source: form.getAttribute('data-source') || 'article'
+      })
+    }).then(function (res) { return res.json(); }).then(function (data) {
+      if (!data || !data.ok) throw new Error('failed');
+      form.hidden = true;
+      msg.hidden = false;
+    }).catch(function () {
+      // no CORS or offline: fall back to the plain form post
+      form.removeEventListener('submit', onSubmit);
+      button.disabled = false;
+      button.textContent = 'Send it';
+      form.submit();
+    });
+  }
+  form.addEventListener('submit', onSubmit);
+})();
+</script>
 </body>
 </html>

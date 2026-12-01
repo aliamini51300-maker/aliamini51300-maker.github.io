@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelance Rate Calculator: What Should You Charge? — SoloForge</title>
+<meta name="description" content="A free freelance rate calculator. Enter your target income, costs, billable hours and billable ratio, and get the hourly rate, day rate and fixed project price you should be quoting.">
+<link rel="canonical" href="https://aliamini51300-maker.github.io/rate-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Freelance Rate Calculator: What Should You Charge? — SoloForge">
+<meta property="og:description" content="A free freelance rate calculator. Enter your target income, costs, billable hours and billable ratio, and get the hourly rate, day rate and fixed project price you should be quoting.">
+<meta property="og:image" content="https://soloforge-hxc0.onrender.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark"></span>SoloForge</a>
+    <nav class="head-nav">
+      <a href="index.html#toolkits">Toolkits</a>
+      <a href="index.html#free">Free checklist</a>
+      <a href="index.html#posts">Articles</a>
+      <a href="https://soloforge-hxc0.onrender.com/">Store</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="wrap section">
+    <div class="section-head">
+      <span class="eyebrow">Free tool</span>
+      <h1>Freelance Rate Calculator: What Should You Charge?</h1>
+      <p class="lead">Four numbers, one honest answer. This is the same arithmetic I use
+      before every quote — it takes about sixty seconds and it stops you pricing yourself
+      out of business by accident.</p>
+    </div>
+
+    <div class="calc-card">
+      <div class="calc-grid">
+        <div>
+          <label for="c-income">Income you want per month</label>
+          <input id="c-income" type="number" min="0" step="100" value="4000" inputmode="decimal">
+          <span class="hint">After tax, in dollars or pounds — the currency you work in.</span>
+        </div>
+        <div>
+          <label for="c-costs">Business costs per month</label>
+          <input id="c-costs" type="number" min="0" step="50" value="500" inputmode="decimal">
+          <span class="hint">Software, insurance, accounting, your share of the rent.</span>
+        </div>
+        <div>
+          <label for="c-hours">Billable hours per month</label>
+          <input id="c-hours" type="number" min="1" step="5" value="100" inputmode="decimal">
+          <span class="hint">The hours you could actually sell, not the hours you work.</span>
+        </div>
+        <div>
+          <label for="c-ratio">Share of your time that is billable</label>
+          <input id="c-ratio" type="number" min="10" max="100" step="1" value="74" inputmode="decimal">
+          <span class="hint">Most freelancers land between 60% and 80%.</span>
+        </div>
+      </div>
+
+      <div class="calc-out">
+        <div><b id="o-rate">—</b><span>your hourly rate</span></div>
+        <div><b id="o-day">—</b><span>a day rate (8 hours)</span></div>
+        <div><b id="o-min">—</b><span>the floor, if every hour were billable</span></div>
+        <div><b id="o-fixed">—</b><span>fixed price for a 40-hour project</span></div>
+        <div><b id="o-stress">—</b><span>rate needed if you lose half your hours</span></div>
+      </div>
+
+      <p class="calc-note" id="c-note"></p>
+      <div class="calc-actions">
+        <button class="btn btn-primary" id="c-copy" type="button">Copy the summary</button>
+        <textarea id="c-summary" readonly hidden></textarea>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head"><h2>How the number is worked out</h2></div>
+    <div class="prose">
+      <p>Three numbers go in: the income you need, the costs of running the business, and
+      the hours you have available. The ratio — how much of your working time actually
+      gets billed — turns those hours into the ones that pay.</p>
+      <p><strong>rate = (income + costs) ÷ (billable hours × billable ratio)</strong></p>
+      <p>The ratio is the number most people skip, and it is the one that decides whether
+      the rate is honest. If you work a hundred hours a month and only seventy-four of them
+      are billable, then a hundred billable hours means you are working about one hundred
+      and thirty-five — and the twenty-six unpaid hours in between have to be paid for out
+      of the same rate.</p>
+      <p>The floor is what you would need if every single hour were billable, which never
+      happens; it is the number to keep in mind as a lower bound. The stress test is the
+      one to look at in a bad month: if you lose half your billable hours, that is the rate
+      that still covers your target.</p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head"><h2>What to do with the number</h2></div>
+    <ol class="tick-list big">
+      <li>Add 15–20% before you quote it. The number above is the rate that hits your
+      target if nothing goes wrong, and something always goes wrong.</li>
+      <li>Run it again with an 85% billable ratio. The difference between the two answers
+      is what a better system is worth to you — usually more than a rate increase.</li>
+      <li>Write it down and raise it when the evidence says so: a full calendar, a proposal
+      you had to talk yourself into, a client who said yes too quickly.</li>
+    </ol>
+    <div class="cta-box">
+      <h3>Put the numbers in a spreadsheet that does it for you</h3>
+      <p>The cash-flow model has six sheets with live formulas — runway, invoice aging,
+      effective rate, a twelve-month forecast and two scenarios you can change the
+      assumptions in. Plus the pricing pages and 150+ prompts in the copy vault.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://soloforge-hxc0.onrender.com/product/cashflow-tracker">See the cash-flow model</a>
+        <a class="btn" href="https://soloforge-hxc0.onrender.com/">Browse all toolkits</a>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="newsletter">
+    <h2>Get the Monday Review — free</h2>
+    <p>One page you run every Monday to keep a solo business from drifting. Leave your
+    email and it lands in your inbox, plus one short email every couple of weeks about
+    running a small business. Nothing else — unsubscribe with one click.</p>
+    <form class="news-form" id="news-form" action="https://soloforge-hxc0.onrender.com/api/subscribe" method="post"
+          data-source="calculator">
+      <input id="news-email" name="email" type="email" placeholder="you@company.com"
+             autocomplete="email" aria-label="Email address" required>
+      <button class="btn btn-primary" type="submit">Send it</button>
+    </form>
+    <p class="news-msg" id="news-msg" hidden>Thanks — it is on its way to your inbox.</p>
+  </section>
+
+
+  <section class="wrap section">
+    <div class="section-head"><h2>More on pricing</h2></div>
+    <ul class="posts-list">
+    <li><a href="post-hourly-rate.html">What your real hourly rate is (most freelancers never calculate it)</a></li>
+    <li><a href="raise-your-freelance-rate.html">How to Raise Your Freelance Rate Without Losing Clients (The Numbers to Bring)</a></li>
+    <li><a href="freelance-pricing-calculator.html">Freelance Pricing Calculator: How to Set a Rate That Doesn't Leave Money on the Table</a></li>
+    <li><a href="freelance-invoice-template.html">Free Freelance Invoice Template (2026): The Fields That Get You Paid on Time</a></li>
+    <li><a href="fixed-price-vs-hourly-rate.html">Fixed Price vs Hourly Rate: Which One Pays Better (With the Numbers)</a></li>
+    </ul>
+  </section>
+</main>
+<script>
+
+(function () {
+  function el(id) { return document.getElementById(id); }
+  function money(v) {
+    if (!isFinite(v)) return '—';
+    return '$' + Math.round(v).toLocaleString('en-US');
+  }
+  function compute() {
+    var income = parseFloat(el('c-income').value) || 0;
+    var costs = parseFloat(el('c-costs').value) || 0;
+    var hours = parseFloat(el('c-hours').value) || 0;
+    var ratio = (parseFloat(el('c-ratio').value) || 74) / 100;
+    if (hours <= 0) { hours = 1; }
+    if (ratio > 1) { ratio = ratio / 100; }
+    var need = income + costs;
+    var rate = need / (hours * ratio);
+    var minRate = need / hours;
+    var dayRate = rate * 8;
+    var fixed = Math.round(rate * 40 * 1.2 / 50) * 50;
+    var stress = need / (hours * ratio * 0.5);
+    el('o-rate').textContent = money(rate);
+    el('o-day').textContent = money(dayRate);
+    el('o-min').textContent = money(minRate);
+    el('o-fixed').textContent = money(fixed);
+    el('o-stress').textContent = money(stress);
+    el('c-note').textContent =
+      'At ' + money(rate) + ' an hour and ' + Math.round(ratio * 100) +
+      '% billable time, ' + Math.round(hours) + ' hours a month brings in ' +
+      money(need) + ' — which is ' + money(income) + ' for you and ' +
+      money(costs) + ' of costs.';
+    el('c-summary').value =
+      'My freelance rate: ' + money(rate) + '/hour (' + money(dayRate) +
+      ' a day). Minimum viable: ' + money(minRate) +
+      '. A 40-hour project at a fixed price: ' + money(fixed) + '.';
+  }
+  var ids = ['c-income', 'c-costs', 'c-hours', 'c-ratio'];
+  ids.forEach(function (id) {
+    var node = el(id);
+    if (node) { node.addEventListener('input', compute); }
+  });
+  var copy = el('c-copy');
+  if (copy) {
+    copy.addEventListener('click', function () {
+      var box = el('c-summary');
+      box.select();
+      try { document.execCommand('copy'); copy.textContent = 'Copied'; }
+      catch (err) { copy.textContent = 'Select and copy the text above'; }
+      setTimeout(function () { copy.textContent = 'Copy the summary'; }, 2500);
+    });
+  }
+  compute();
+})();
+
+</script>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>
+      <strong>SoloForge</strong> — digital toolkits for independent professionals.
+      <br>Instant download · Lifetime updates · 30-day refund.
+    </div>
+    <div>
+      <a href="https://soloforge-hxc0.onrender.com/">Store</a> · <a href="https://soloforge-hxc0.onrender.com/free/weekly-review">Free checklist</a> ·
+      <a href="https://dev.to/aliamini">DEV Community</a> ·
+      <a href="mailto:aliamini51300@gmail.com">Support</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  var form = document.getElementById('news-form');
+  if (!form) return;
+  var msg = document.getElementById('news-msg');
+  var input = document.getElementById('news-email');
+  function onSubmit(event) {
+    var email = (input.value || '').trim();
+    if (!email || email.indexOf('@') < 0) return;
+    event.preventDefault();
+    var button = form.querySelector('button');
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    fetch(form.getAttribute('action'), {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        email: email,
+        source: form.getAttribute('data-source') || 'article'
+      })
+    }).then(function (res) { return res.json(); }).then(function (data) {
+      if (!data || !data.ok) throw new Error('failed');
+      form.hidden = true;
+      msg.hidden = false;
+    }).catch(function () {
+      // no CORS or offline: fall back to the plain form post
+      form.removeEventListener('submit', onSubmit);
+      button.disabled = false;
+      button.textContent = 'Send it';
+      form.submit();
+    });
+  }
+  form.addEventListener('submit', onSubmit);
+})();
+</script>
+</body>
+</html>

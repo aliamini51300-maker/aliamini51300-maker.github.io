@@ -115,6 +115,7 @@ section{padding:62px 0}
   font-size:15px;background:#fff;color:#0f172a}
 .news-form input:focus{outline:2px solid var(--indigo);outline-offset:1px;border-color:var(--indigo)}
 .news-msg{margin-top:12px!important;color:#047857!important;font-weight:600}
+.news-form[hidden],.news-msg[hidden]{display:none!important}
 .calc-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 28px;
   box-shadow:0 18px 44px rgba(15,23,42,.06)}
 .calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin:0 0 24px}

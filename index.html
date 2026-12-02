@@ -351,6 +351,11 @@
       if (!data || !data.ok) throw new Error('failed');
       form.hidden = true;
       msg.hidden = false;
+      var download = form.getAttribute('data-download') || '';
+      msg.textContent = data.emailed
+        ? 'Thanks — it is on its way to your inbox.'
+        : 'Thanks — you are on the list. Download the Monday Review right now: '
+          + download;
     }).catch(function () {
       // no CORS or offline: fall back to the plain form post
       form.removeEventListener('submit', onSubmit);

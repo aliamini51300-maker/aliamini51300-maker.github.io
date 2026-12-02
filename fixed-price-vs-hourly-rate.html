@@ -137,7 +137,7 @@ margin and it is a conversation a client can actually say yes to.</p>
     email and it lands in your inbox, plus one short email every couple of weeks about
     running a small business. Nothing else — unsubscribe with one click.</p>
     <form class="news-form" id="news-form" action="https://soloforge-hxc0.onrender.com/api/subscribe" method="post"
-          data-source="article">
+          data-source="article" data-download="https://soloforge-hxc0.onrender.com/free/weekly-review">
       <input id="news-email" name="email" type="email" placeholder="you@company.com"
              autocomplete="email" aria-label="Email address" required>
       <button class="btn btn-primary" type="submit">Send it</button>
@@ -205,6 +205,11 @@ margin and it is a conversation a client can actually say yes to.</p>
       if (!data || !data.ok) throw new Error('failed');
       form.hidden = true;
       msg.hidden = false;
+      var download = form.getAttribute('data-download') || '';
+      msg.textContent = data.emailed
+        ? 'Thanks — it is on its way to your inbox.'
+        : 'Thanks — you are on the list. Download the Monday Review right now: '
+          + download;
     }).catch(function () {
       // no CORS or offline: fall back to the plain form post
       form.removeEventListener('submit', onSubmit);

@@ -119,16 +119,16 @@
   
   <section class="newsletter">
     <h2>Get the Monday Review — free</h2>
-    <p>One page you run every Monday to keep a solo business from drifting. Leave your
-    email and it lands in your inbox, plus one short email every couple of weeks about
-    running a small business. Nothing else — unsubscribe with one click.</p>
+    <p>One page you run every Monday to keep a solo business from drifting. Download it
+    right now — no account, no waiting. Leave your email and I can send it to you instead.</p>
     <form class="news-form" id="news-form" action="https://soloforge-hxc0.onrender.com/api/subscribe" method="post"
           data-source="calculator" data-download="https://soloforge-hxc0.onrender.com/free/weekly-review">
-      <input id="news-email" name="email" type="email" placeholder="you@company.com"
-             autocomplete="email" aria-label="Email address" required>
-      <button class="btn btn-primary" type="submit">Send it</button>
+      <input id="news-email" name="email" type="email" placeholder="you@company.com (optional)"
+             autocomplete="email" aria-label="Email address">
+      <button class="btn btn-primary" type="submit">Send it to me</button>
     </form>
-    <p class="news-msg" id="news-msg" hidden>Thanks — it is on its way to your inbox.</p>
+    <p class="news-msg" id="news-msg" hidden>Thanks — the download link is below.</p>
+    <p style="margin-top:14px"><a class="btn btn-primary" href="https://soloforge-hxc0.onrender.com/free/weekly-review">Download The Monday Review (PDF + Markdown)</a></p>
   </section>
 
 
@@ -219,7 +219,15 @@
   var input = document.getElementById('news-email');
   function onSubmit(event) {
     var email = (input.value || '').trim();
-    if (!email || email.indexOf('@') < 0) return;
+    if (!email) {
+      // no address given: the download link is already on the page
+      event.preventDefault();
+      form.hidden = true;
+      msg.hidden = false;
+      msg.textContent = 'It is yours — the download link is right below.';
+      return;
+    }
+    if (email.indexOf('@') < 0) return;
     event.preventDefault();
     var button = form.querySelector('button');
     button.disabled = true;
